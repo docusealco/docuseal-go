@@ -98,7 +98,7 @@ type CreateSubmissionParams struct {
 	SendEmail *bool `json:"send_email,omitempty" url:"-"`
 	// Set `true` to send signature request via phone number and SMS.
 	SendSms *bool `json:"send_sms,omitempty" url:"-"`
-	// Pass 'random' to send signature request emails to all parties right away. The order is 'preserved' by default so the second party will receive a signature request email only after the document is signed by the first party.
+	// Pass `random` to send signature request emails to all parties right away. The order is `preserved` by default so the second party will receive a signature request email only after the document is signed by the first party.
 	Order SubmittersOrder `json:"order,omitempty" url:"-"`
 	// Specify URL to redirect to after the submission completion.
 	CompletedRedirectURL string `json:"completed_redirect_url,omitempty" url:"-"`
@@ -250,7 +250,7 @@ type CreateSubmissionFromDocxParams struct {
 	SendSms *bool `json:"send_sms,omitempty" url:"-"`
 	// Dynamic content variables object. Variable values can be strings, numbers, arrays, objects, or HTML content used to generate styled text, paragraphs, and tables in DOCX.
 	Variables map[string]any `json:"variables,omitempty" url:"-"`
-	// Pass 'random' to send signature request emails to all parties right away. The order is 'preserved' by default so the second party will receive a signature request email only after the document is signed by the first party.
+	// Pass `random` to send signature request emails to all parties right away. The order is `preserved` by default so the second party will receive a signature request email only after the document is signed by the first party.
 	Order SubmittersOrder `json:"order,omitempty" url:"-"`
 	// Specify URL to redirect to after the submission completion.
 	CompletedRedirectURL string `json:"completed_redirect_url,omitempty" url:"-"`
@@ -432,7 +432,7 @@ type CreateSubmissionFromHtmlParams struct {
 	SendEmail *bool `json:"send_email,omitempty" url:"-"`
 	// Set `true` to send signature request via phone number and SMS.
 	SendSms *bool `json:"send_sms,omitempty" url:"-"`
-	// Pass 'random' to send signature request emails to all parties right away. The order is 'preserved' by default so the second party will receive a signature request email only after the document is signed by the first party.
+	// Pass `random` to send signature request emails to all parties right away. The order is `preserved` by default so the second party will receive a signature request email only after the document is signed by the first party.
 	Order SubmittersOrder `json:"order,omitempty" url:"-"`
 	// Specify URL to redirect to after the submission completion.
 	CompletedRedirectURL string `json:"completed_redirect_url,omitempty" url:"-"`
@@ -600,7 +600,7 @@ type CreateSubmissionFromPdfParams struct {
 	SendEmail *bool `json:"send_email,omitempty" url:"-"`
 	// Set `true` to send signature request via phone number and SMS.
 	SendSms *bool `json:"send_sms,omitempty" url:"-"`
-	// Pass 'random' to send signature request emails to all parties right away. The order is 'preserved' by default so the second party will receive a signature request email only after the document is signed by the first party.
+	// Pass `random` to send signature request emails to all parties right away. The order is `preserved` by default so the second party will receive a signature request email only after the document is signed by the first party.
 	Order SubmittersOrder `json:"order,omitempty" url:"-"`
 	// Specify URL to redirect to after the submission completion.
 	CompletedRedirectURL string `json:"completed_redirect_url,omitempty" url:"-"`
@@ -1543,7 +1543,7 @@ type CreateSubmissionDocumentFieldAreaParams struct {
 	H float64 `json:"h" url:"h"`
 	// Page number of the field area. Starts from 1.
 	Page int `json:"page" url:"page"`
-	// Option string value for 'radio' and 'multiple' select field types.
+	// Option string value for `radio` and `multiple` select field types.
 	Option string `json:"option,omitempty" url:"option,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -1719,7 +1719,7 @@ type CreateSubmissionDocumentFieldParams struct {
 	Description string `json:"description,omitempty" url:"description,omitempty"`
 	// List of areas where the field is located in the document.
 	Areas []*CreateSubmissionDocumentFieldAreaParams `json:"areas,omitempty" url:"areas,omitempty"`
-	// An array of option values for 'select' field type.
+	// An array of option values for `select` field type.
 	Options []string `json:"options,omitempty" url:"options,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -3772,7 +3772,7 @@ type CreateTemplateDocumentFieldAreaParams struct {
 	H float64 `json:"h" url:"h"`
 	// Page number of the field area. Starts from 1.
 	Page int `json:"page" url:"page"`
-	// Option string value for 'radio' and 'multiple' select field types.
+	// Option string value for `radio` and `multiple` select field types.
 	Option string `json:"option,omitempty" url:"option,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -3950,7 +3950,7 @@ type CreateTemplateDocumentFieldParams struct {
 	Description string `json:"description,omitempty" url:"description,omitempty"`
 	// List of areas where the field is located in the document.
 	Areas []*CreateTemplateDocumentFieldAreaParams `json:"areas,omitempty" url:"areas,omitempty"`
-	// An array of option values for 'select' field type.
+	// An array of option values for `select` field type.
 	Options     []string                                      `json:"options,omitempty" url:"options,omitempty"`
 	Validation  *CreateTemplateDocumentFieldValidationParams  `json:"validation,omitempty" url:"validation,omitempty"`
 	Preferences *CreateTemplateDocumentFieldPreferencesParams `json:"preferences,omitempty" url:"preferences,omitempty"`
@@ -10393,7 +10393,9 @@ const (
 	SubmissionSourceBulk   SubmissionSource = "bulk"
 	SubmissionSourceAPI    SubmissionSource = "api"
 	SubmissionSourceEmbed  SubmissionSource = "embed"
+	SubmissionSourceMcp    SubmissionSource = "mcp"
 	SubmissionSourceLink   SubmissionSource = "link"
+	SubmissionSourceSelf   SubmissionSource = "self"
 )
 
 func NewSubmissionSourceFromString(s string) (SubmissionSource, error) {
@@ -10406,8 +10408,12 @@ func NewSubmissionSourceFromString(s string) (SubmissionSource, error) {
 		return SubmissionSourceAPI, nil
 	case "embed":
 		return SubmissionSourceEmbed, nil
+	case "mcp":
+		return SubmissionSourceMcp, nil
 	case "link":
 		return SubmissionSourceLink, nil
+	case "self":
+		return SubmissionSourceSelf, nil
 	}
 	var t SubmissionSource
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -14281,6 +14287,7 @@ const (
 	TemplateSourceNative TemplateSource = "native"
 	TemplateSourceAPI    TemplateSource = "api"
 	TemplateSourceEmbed  TemplateSource = "embed"
+	TemplateSourceMcp    TemplateSource = "mcp"
 )
 
 func NewTemplateSourceFromString(s string) (TemplateSource, error) {
@@ -14291,6 +14298,8 @@ func NewTemplateSourceFromString(s string) (TemplateSource, error) {
 		return TemplateSourceAPI, nil
 	case "embed":
 		return TemplateSourceEmbed, nil
+	case "mcp":
+		return TemplateSourceMcp, nil
 	}
 	var t TemplateSource
 	return "", fmt.Errorf("%s is not a valid %T", s, t)

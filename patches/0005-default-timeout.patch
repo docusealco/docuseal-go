@@ -11,7 +11,7 @@
  	core "github.com/docusealco/docuseal-go/core"
 @@ -25,6 +27,9 @@ func NewClient(apiKey string, opts ...option.RequestOption) *Client {
  	if options.HTTPHeader.Get("User-Agent") == "" {
- 		options.HTTPHeader.Set("User-Agent", "DocuSeal Go v1.0.0")
+ 		options.HTTPHeader.Set("User-Agent", "DocuSeal Go v1.0.1")
  	}
 +	if options.HTTPClient == nil {
 +		options.HTTPClient = &http.Client{Timeout: 30 * time.Second}

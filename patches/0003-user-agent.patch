@@ -6,7 +6,7 @@
  	opts = append([]option.RequestOption{option.WithAPIKey(apiKey)}, opts...)
  	options := core.NewRequestOptions(opts...)
 +	if options.HTTPHeader.Get("User-Agent") == "" {
-+		options.HTTPHeader.Set("User-Agent", "DocuSeal Go v1.0.0")
++		options.HTTPHeader.Set("User-Agent", "DocuSeal Go v1.0.1")
 +	}
  	return &Client{
  		WithRawResponse: NewRawClient(options),

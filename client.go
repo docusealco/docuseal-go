@@ -23,7 +23,7 @@ func NewClient(apiKey string, opts ...RequestOption) *Client {
 	opts = append([]RequestOption{WithAPIKey(apiKey)}, opts...)
 	options := core.NewRequestOptions(opts...)
 	if options.HTTPHeader.Get("User-Agent") == "" {
-		options.HTTPHeader.Set("User-Agent", "DocuSeal Go v1.0.0")
+		options.HTTPHeader.Set("User-Agent", "DocuSeal Go v1.0.1")
 	}
 	if options.HTTPClient == nil {
 		options.HTTPClient = &http.Client{Timeout: 30 * time.Second}
@@ -277,7 +277,7 @@ func (c *Client) GetSubmitter(
 	return response.Body, nil
 }
 
-// The API endpoint allows you to update submitter details, pre-fill or update field values and re-send emails.<br><b>Related Guides</b><br><a href="https://www.docuseal.com/guides/pre-fill-pdf-document-form-fields-with-api#automatically_sign_documents_via_api" class="link">Automatically sign documents via API</a>
+// The API endpoint allows you to update submitter details, pre-fill or update field values and re-send emails.<br><b>Related Guides</b><br><a href="https://www.docuseal.com/guides/pre-fill-pdf-document-form-fields-with-api#automatically-sign-documents-via-api" class="link">Automatically sign documents via API</a>
 func (c *Client) UpdateSubmitter(
 	ctx context.Context,
 	// The unique identifier of the submitter.
