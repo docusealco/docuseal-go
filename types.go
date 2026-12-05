@@ -16273,14 +16273,17 @@ func (u *UpdateSubmitterParams) MarshalJSON() ([]byte, error) {
 
 var (
 	updateTemplateParamsFieldName       = big.NewInt(1 << 0)
-	updateTemplateParamsFieldFolderName = big.NewInt(1 << 1)
-	updateTemplateParamsFieldRoles      = big.NewInt(1 << 2)
-	updateTemplateParamsFieldArchived   = big.NewInt(1 << 3)
+	updateTemplateParamsFieldExternalID = big.NewInt(1 << 1)
+	updateTemplateParamsFieldFolderName = big.NewInt(1 << 2)
+	updateTemplateParamsFieldRoles      = big.NewInt(1 << 3)
+	updateTemplateParamsFieldArchived   = big.NewInt(1 << 4)
 )
 
 type UpdateTemplateParams struct {
 	// The name of the template.
 	Name string `json:"name,omitempty" url:"-"`
+	// Your application-specific unique string key to identify this template within your app.
+	ExternalID string `json:"external_id,omitempty" url:"-"`
 	// The folder's name to which the template should be moved.
 	FolderName string `json:"folder_name,omitempty" url:"-"`
 	// An array of submitter role names to update the template with.
@@ -16304,6 +16307,13 @@ func (u *UpdateTemplateParams) require(field *big.Int) {
 func (u *UpdateTemplateParams) SetName(name string) {
 	u.Name = name
 	u.require(updateTemplateParamsFieldName)
+}
+
+// SetExternalID sets the ExternalID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateTemplateParams) SetExternalID(externalID string) {
+	u.ExternalID = externalID
+	u.require(updateTemplateParamsFieldExternalID)
 }
 
 // SetFolderName sets the FolderName field and marks it as non-optional;

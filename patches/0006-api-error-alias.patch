@@ -1,0 +1,13 @@
+--- a/client/client.go
++++ b/client/client.go
+@@ -14,6 +14,10 @@ import (
+ 	option "github.com/docusealco/docuseal-go/option"
+ )
+ 
++// APIError is the error returned for a non-2xx response; it carries the
++// status code and headers. Use it with errors.As.
++type APIError = core.APIError
++
+ type Client struct {
+ 	WithRawResponse *RawClient
+ 

@@ -11,6 +11,10 @@ import (
 	internal "github.com/docusealco/docuseal-go/internal"
 )
 
+// APIError is the error returned for a non-2xx response; it carries the
+// status code and headers. Use it with errors.As.
+type APIError = core.APIError
+
 type Client struct {
 	WithRawResponse *RawClient
 
@@ -23,7 +27,7 @@ func NewClient(apiKey string, opts ...RequestOption) *Client {
 	opts = append([]RequestOption{WithAPIKey(apiKey)}, opts...)
 	options := core.NewRequestOptions(opts...)
 	if options.HTTPHeader.Get("User-Agent") == "" {
-		options.HTTPHeader.Set("User-Agent", "DocuSeal Go v1.0.1")
+		options.HTTPHeader.Set("User-Agent", "DocuSeal Go v1.0.2")
 	}
 	if options.HTTPClient == nil {
 		options.HTTPClient = &http.Client{Timeout: 30 * time.Second}
