@@ -1135,9 +1135,9 @@ type GetSubmissionsParams struct {
 	Archived *bool `json:"-" url:"archived,omitempty"`
 	// The number of submissions to return. Default value is 10. Maximum value is 100.
 	Limit *int `json:"-" url:"limit,omitempty"`
-	// The unique identifier of the submission to start the list from. It allows you to receive only submissions with an ID greater than the specified value. Pass ID value from the `pagination.next` response to load the next batch of submissions.
+	// The unique identifier of the submission to start the list from. It allows you to receive only submissions with an ID less than the specified value. Pass ID value from the `pagination.next` response to load the next batch of submissions.
 	After *int `json:"-" url:"after,omitempty"`
-	// The unique identifier of the submission that marks the end of the list. It allows you to receive only submissions with an ID less than the specified value.
+	// The unique identifier of the submission that marks the end of the list. It allows you to receive only submissions with an ID greater than the specified value.
 	Before *int `json:"-" url:"before,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -1241,9 +1241,9 @@ type GetSubmittersParams struct {
 	ExternalID string `json:"-" url:"external_id,omitempty"`
 	// The number of submitters to return. Default value is 10. Maximum value is 100.
 	Limit *int `json:"-" url:"limit,omitempty"`
-	// The unique identifier of the submitter to start the list from. It allows you to receive only submitters with an ID greater than the specified value. Pass ID value from the `pagination.next` response to load the next batch of submitters.
+	// The unique identifier of the submitter to start the list from. It allows you to receive only submitters with an ID less than the specified value. Pass ID value from the `pagination.next` response to load the next batch of submitters.
 	After *int `json:"-" url:"after,omitempty"`
-	// The unique identifier of the submitter to end the list with. It allows you to receive only submitters with an ID less than the specified value.
+	// The unique identifier of the submitter to end the list with. It allows you to receive only submitters with an ID greater than the specified value.
 	Before *int `json:"-" url:"before,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -1347,9 +1347,9 @@ type GetTemplatesParams struct {
 	Shared *bool `json:"-" url:"shared,omitempty"`
 	// The number of templates to return. Default value is 10. Maximum value is 100.
 	Limit *int `json:"-" url:"limit,omitempty"`
-	// The unique identifier of the template to start the list from. It allows you to receive only templates with an ID greater than the specified value. Pass ID value from the `pagination.next` response to load the next batch of templates.
+	// The unique identifier of the template to start the list from. It allows you to receive only templates with an ID less than the specified value. Pass ID value from the `pagination.next` response to load the next batch of templates.
 	After *int `json:"-" url:"after,omitempty"`
-	// The unique identifier of the template to end the list with. It allows you to receive only templates with an ID less than the specified value.
+	// The unique identifier of the template to end the list with. It allows you to receive only templates with an ID greater than the specified value.
 	Before *int `json:"-" url:"before,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -2026,7 +2026,7 @@ var (
 )
 
 type CreateSubmissionFromHtmlDocumentParams struct {
-	// Document name. Random uuid will be assigned when not specified.
+	// Document name. Submission or template name is used when not specified.
 	Name string `json:"name,omitempty" url:"name,omitempty"`
 	// HTML document content with field tags.
 	Html string `json:"html" url:"html"`
@@ -2674,13 +2674,13 @@ type CreateSubmissionSubmitterFieldPreferencesParams struct {
 	Align FieldAlign `json:"align,omitempty" url:"align,omitempty"`
 	// Vertical alignment of the field text value.
 	Valign FieldValign `json:"valign,omitempty" url:"valign,omitempty"`
-	// The data format for different field types.<br>- Date field: accepts formats such as DD/MM/YYYY (default: MM/DD/YYYY).<br>- Signature field: accepts drawn, typed, drawn_or_typed (default), or upload.<br>- Number field: accepts currency formats such as usd, eur, gbp.
+	// The data format for different field types.<br>- Date field: accepts formats such as DD/MM/YYYY (default: MM/DD/YYYY for US English accounts, DD/MM/YYYY for others).<br>- Signature field: accepts drawn, typed, drawn_or_typed, drawn_or_upload, or upload (all options are available by default).<br>- Number field: accepts currency formats such as usd, eur, gbp.
 	Format string `json:"format,omitempty" url:"format,omitempty"`
 	// Price value of the payment field. Only for payment fields.
 	Price *float64 `json:"price,omitempty" url:"price,omitempty"`
 	// Currency value of the payment field. Only for payment fields.
 	Currency Currency `json:"currency,omitempty" url:"currency,omitempty"`
-	// Set `true` to make sensitive data masked on the document.
+	// Set `true` to make sensitive data masked on the document. Pass a number to keep the first characters visible (e.g., 4), or a negative number to keep the last ones (e.g., -4).
 	Mask *CreateSubmissionSubmitterFieldPreferencesParamsMask `json:"mask,omitempty" url:"mask,omitempty"`
 	// An array of signature reasons to choose from.
 	Reasons []string `json:"reasons,omitempty" url:"reasons,omitempty"`
@@ -2916,7 +2916,7 @@ func (c *CreateSubmissionSubmitterFieldPreferencesParams) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// Set `true` to make sensitive data masked on the document.
+// Set `true` to make sensitive data masked on the document. Pass a number to keep the first characters visible (e.g., 4), or a negative number to keep the last ones (e.g., -4).
 type CreateSubmissionSubmitterFieldPreferencesParamsMask struct {
 	Integer int
 	Boolean bool
@@ -4189,13 +4189,13 @@ type CreateTemplateDocumentFieldPreferencesParams struct {
 	Align FieldAlign `json:"align,omitempty" url:"align,omitempty"`
 	// Vertical alignment of the field text value.
 	Valign FieldValign `json:"valign,omitempty" url:"valign,omitempty"`
-	// The data format for different field types.<br>- Date field: accepts formats such as DD/MM/YYYY (default: MM/DD/YYYY).<br>- Signature field: accepts drawn, typed, drawn_or_typed (default), or upload.<br>- Number field: accepts currency formats such as usd, eur, gbp.
+	// The data format for different field types.<br>- Date field: accepts formats such as DD/MM/YYYY (default: MM/DD/YYYY for US English accounts, DD/MM/YYYY for others).<br>- Signature field: accepts drawn, typed, drawn_or_typed, drawn_or_upload, or upload (all options are available by default).<br>- Number field: accepts currency formats such as usd, eur, gbp.
 	Format string `json:"format,omitempty" url:"format,omitempty"`
 	// Price value of the payment field. Only for payment fields.
 	Price *float64 `json:"price,omitempty" url:"price,omitempty"`
 	// Currency value of the payment field. Only for payment fields.
 	Currency Currency `json:"currency,omitempty" url:"currency,omitempty"`
-	// Set `true` to make sensitive data masked on the document.
+	// Set `true` to make sensitive data masked on the document. Pass a number to keep the first characters visible (e.g., 4), or a negative number to keep the last ones (e.g., -4).
 	Mask *CreateTemplateDocumentFieldPreferencesParamsMask `json:"mask,omitempty" url:"mask,omitempty"`
 	// An array of signature reasons to choose from.
 	Reasons []string `json:"reasons,omitempty" url:"reasons,omitempty"`
@@ -4431,7 +4431,7 @@ func (c *CreateTemplateDocumentFieldPreferencesParams) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// Set `true` to make sensitive data masked on the document.
+// Set `true` to make sensitive data masked on the document. Pass a number to keep the first characters visible (e.g., 4), or a negative number to keep the last ones (e.g., -4).
 type CreateTemplateDocumentFieldPreferencesParamsMask struct {
 	Integer int
 	Boolean bool
@@ -4918,7 +4918,7 @@ var (
 type CreateTemplateFromHtmlDocumentParams struct {
 	// HTML template with field tags.
 	Html string `json:"html" url:"html"`
-	// Document name. Random uuid will be assigned when not specified.
+	// Document name. Template name is used when not specified.
 	Name string `json:"name,omitempty" url:"name,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -6883,9 +6883,10 @@ type FormData struct {
 	// Audit log file URL.
 	AuditLogURL *string `json:"audit_log_url,omitempty" url:"audit_log_url,omitempty"`
 	// The submission URL.
-	SubmissionURL string           `json:"submission_url" url:"submission_url"`
-	Template      *TemplateSummary `json:"template" url:"template"`
-	Submission    *FormSubmission  `json:"submission" url:"submission"`
+	SubmissionURL string `json:"submission_url" url:"submission_url"`
+	// The template the submission was created from. `null` when the submission was created without a template.
+	Template   *TemplateSummary `json:"template,omitempty" url:"template,omitempty"`
+	Submission *FormSubmission  `json:"submission" url:"submission"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -8183,9 +8184,10 @@ type Submission struct {
 	// Dynamic content variables object used in dynamic template documents.
 	Variables map[string]any `json:"variables" url:"variables"`
 	// The list of submitters.
-	Submitters    []*SubmissionSubmitter `json:"submitters" url:"submitters"`
-	Template      *TemplateSummary       `json:"template,omitempty" url:"template,omitempty"`
-	CreatedByUser *User                  `json:"created_by_user,omitempty" url:"created_by_user,omitempty"`
+	Submitters []*SubmissionSubmitter `json:"submitters" url:"submitters"`
+	// The template the submission was created from. `null` when the submission was created without a template.
+	Template      *TemplateSummary `json:"template,omitempty" url:"template,omitempty"`
+	CreatedByUser *User            `json:"created_by_user,omitempty" url:"created_by_user,omitempty"`
 	// An array of events related to the submission.
 	SubmissionEvents []*SubmissionEvent `json:"submission_events" url:"submission_events"`
 	// An array of completed or signed documents of the submission.
@@ -9639,20 +9641,27 @@ const (
 	SubmissionEventTypeSendEmail            SubmissionEventType = "send_email"
 	SubmissionEventTypeBounceEmail          SubmissionEventType = "bounce_email"
 	SubmissionEventTypeComplaintEmail       SubmissionEventType = "complaint_email"
+	SubmissionEventTypeFailSms              SubmissionEventType = "fail_sms"
 	SubmissionEventTypeSendReminderEmail    SubmissionEventType = "send_reminder_email"
 	SubmissionEventTypeSendSms              SubmissionEventType = "send_sms"
 	SubmissionEventTypeSend2FaSms           SubmissionEventType = "send_2fa_sms"
+	SubmissionEventTypeSend2FaEmail         SubmissionEventType = "send_2fa_email"
 	SubmissionEventTypeOpenEmail            SubmissionEventType = "open_email"
 	SubmissionEventTypeClickEmail           SubmissionEventType = "click_email"
 	SubmissionEventTypeClickSms             SubmissionEventType = "click_sms"
 	SubmissionEventTypePhoneVerified        SubmissionEventType = "phone_verified"
+	SubmissionEventTypeEmailVerified        SubmissionEventType = "email_verified"
 	SubmissionEventTypeStartForm            SubmissionEventType = "start_form"
 	SubmissionEventTypeStartVerification    SubmissionEventType = "start_verification"
 	SubmissionEventTypeCompleteVerification SubmissionEventType = "complete_verification"
+	SubmissionEventTypeStartKba             SubmissionEventType = "start_kba"
+	SubmissionEventTypeCompleteKba          SubmissionEventType = "complete_kba"
+	SubmissionEventTypeFailKba              SubmissionEventType = "fail_kba"
 	SubmissionEventTypeViewForm             SubmissionEventType = "view_form"
 	SubmissionEventTypeInviteParty          SubmissionEventType = "invite_party"
 	SubmissionEventTypeCompleteForm         SubmissionEventType = "complete_form"
 	SubmissionEventTypeDeclineForm          SubmissionEventType = "decline_form"
+	SubmissionEventTypeDelegateForm         SubmissionEventType = "delegate_form"
 	SubmissionEventTypeAPICompleteForm      SubmissionEventType = "api_complete_form"
 )
 
@@ -9664,12 +9673,16 @@ func NewSubmissionEventTypeFromString(s string) (SubmissionEventType, error) {
 		return SubmissionEventTypeBounceEmail, nil
 	case "complaint_email":
 		return SubmissionEventTypeComplaintEmail, nil
+	case "fail_sms":
+		return SubmissionEventTypeFailSms, nil
 	case "send_reminder_email":
 		return SubmissionEventTypeSendReminderEmail, nil
 	case "send_sms":
 		return SubmissionEventTypeSendSms, nil
 	case "send_2fa_sms":
 		return SubmissionEventTypeSend2FaSms, nil
+	case "send_2fa_email":
+		return SubmissionEventTypeSend2FaEmail, nil
 	case "open_email":
 		return SubmissionEventTypeOpenEmail, nil
 	case "click_email":
@@ -9678,12 +9691,20 @@ func NewSubmissionEventTypeFromString(s string) (SubmissionEventType, error) {
 		return SubmissionEventTypeClickSms, nil
 	case "phone_verified":
 		return SubmissionEventTypePhoneVerified, nil
+	case "email_verified":
+		return SubmissionEventTypeEmailVerified, nil
 	case "start_form":
 		return SubmissionEventTypeStartForm, nil
 	case "start_verification":
 		return SubmissionEventTypeStartVerification, nil
 	case "complete_verification":
 		return SubmissionEventTypeCompleteVerification, nil
+	case "start_kba":
+		return SubmissionEventTypeStartKba, nil
+	case "complete_kba":
+		return SubmissionEventTypeCompleteKba, nil
+	case "fail_kba":
+		return SubmissionEventTypeFailKba, nil
 	case "view_form":
 		return SubmissionEventTypeViewForm, nil
 	case "invite_party":
@@ -9692,6 +9713,8 @@ func NewSubmissionEventTypeFromString(s string) (SubmissionEventType, error) {
 		return SubmissionEventTypeCompleteForm, nil
 	case "decline_form":
 		return SubmissionEventTypeDeclineForm, nil
+	case "delegate_form":
+		return SubmissionEventTypeDelegateForm, nil
 	case "api_complete_form":
 		return SubmissionEventTypeAPICompleteForm, nil
 	}
@@ -9979,9 +10002,10 @@ type SubmissionListItem struct {
 	// Dynamic content variables object used in dynamic template documents.
 	Variables map[string]any `json:"variables" url:"variables"`
 	// The list of submitters.
-	Submitters    []*SubmitterSummary `json:"submitters" url:"submitters"`
-	Template      *TemplateSummary    `json:"template,omitempty" url:"template,omitempty"`
-	CreatedByUser *User               `json:"created_by_user,omitempty" url:"created_by_user,omitempty"`
+	Submitters []*SubmitterSummary `json:"submitters" url:"submitters"`
+	// The template the submission was created from. `null` when the submission was created without a template.
+	Template      *TemplateSummary `json:"template,omitempty" url:"template,omitempty"`
+	CreatedByUser *User            `json:"created_by_user,omitempty" url:"created_by_user,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -10906,9 +10930,10 @@ type SubmissionUpdateResult struct {
 	// Dynamic content variables object used in dynamic template documents.
 	Variables map[string]any `json:"variables" url:"variables"`
 	// The list of submitters.
-	Submitters    []*SubmissionSubmitter `json:"submitters" url:"submitters"`
-	Template      *TemplateSummary       `json:"template,omitempty" url:"template,omitempty"`
-	CreatedByUser *User                  `json:"created_by_user,omitempty" url:"created_by_user,omitempty"`
+	Submitters []*SubmissionSubmitter `json:"submitters" url:"submitters"`
+	// The template the submission was created from. `null` when the submission was created without a template.
+	Template      *TemplateSummary `json:"template,omitempty" url:"template,omitempty"`
+	CreatedByUser *User            `json:"created_by_user,omitempty" url:"created_by_user,omitempty"`
 	// An array of completed or signed documents of the submission.
 	Documents []*Document `json:"documents" url:"documents"`
 	// The status of the submission.
@@ -14815,8 +14840,7 @@ var (
 	updateSubmitterFieldParamsFieldValue        = big.NewInt(1 << 2)
 	updateSubmitterFieldParamsFieldReadonly     = big.NewInt(1 << 3)
 	updateSubmitterFieldParamsFieldRequired     = big.NewInt(1 << 4)
-	updateSubmitterFieldParamsFieldValidation   = big.NewInt(1 << 5)
-	updateSubmitterFieldParamsFieldPreferences  = big.NewInt(1 << 6)
+	updateSubmitterFieldParamsFieldPreferences  = big.NewInt(1 << 5)
 )
 
 type UpdateSubmitterFieldParams struct {
@@ -14829,7 +14853,6 @@ type UpdateSubmitterFieldParams struct {
 	Readonly *bool `json:"readonly,omitempty" url:"readonly,omitempty"`
 	// Set `true` to make the field required.
 	Required    *bool                                  `json:"required,omitempty" url:"required,omitempty"`
-	Validation  *UpdateSubmitterFieldValidationParams  `json:"validation,omitempty" url:"validation,omitempty"`
 	Preferences *UpdateSubmitterFieldPreferencesParams `json:"preferences,omitempty" url:"preferences,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -14872,13 +14895,6 @@ func (u *UpdateSubmitterFieldParams) GetRequired() *bool {
 		return nil
 	}
 	return u.Required
-}
-
-func (u *UpdateSubmitterFieldParams) GetValidation() *UpdateSubmitterFieldValidationParams {
-	if u == nil {
-		return nil
-	}
-	return u.Validation
 }
 
 func (u *UpdateSubmitterFieldParams) GetPreferences() *UpdateSubmitterFieldPreferencesParams {
@@ -14935,13 +14951,6 @@ func (u *UpdateSubmitterFieldParams) SetReadonly(readonly *bool) {
 func (u *UpdateSubmitterFieldParams) SetRequired(required *bool) {
 	u.Required = required
 	u.require(updateSubmitterFieldParamsFieldRequired)
-}
-
-// SetValidation sets the Validation field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateSubmitterFieldParams) SetValidation(validation *UpdateSubmitterFieldValidationParams) {
-	u.Validation = validation
-	u.require(updateSubmitterFieldParamsFieldValidation)
 }
 
 // SetPreferences sets the Preferences field and marks it as non-optional;
@@ -15024,13 +15033,13 @@ type UpdateSubmitterFieldPreferencesParams struct {
 	Align FieldAlign `json:"align,omitempty" url:"align,omitempty"`
 	// Vertical alignment of the field text value.
 	Valign FieldValign `json:"valign,omitempty" url:"valign,omitempty"`
-	// The data format for different field types.<br>- Date field: accepts formats such as DD/MM/YYYY (default: MM/DD/YYYY).<br>- Signature field: accepts drawn, typed, drawn_or_typed (default), or upload.<br>- Number field: accepts currency formats such as usd, eur, gbp.
+	// The data format for different field types.<br>- Date field: accepts formats such as DD/MM/YYYY (default: MM/DD/YYYY for US English accounts, DD/MM/YYYY for others).<br>- Signature field: accepts drawn, typed, drawn_or_typed, drawn_or_upload, or upload (all options are available by default).<br>- Number field: accepts currency formats such as usd, eur, gbp.
 	Format string `json:"format,omitempty" url:"format,omitempty"`
 	// Price value of the payment field. Only for payment fields.
 	Price *float64 `json:"price,omitempty" url:"price,omitempty"`
 	// Currency value of the payment field. Only for payment fields.
 	Currency Currency `json:"currency,omitempty" url:"currency,omitempty"`
-	// Set `true` to make sensitive data masked on the document.
+	// Set `true` to make sensitive data masked on the document. Pass a number to keep the first characters visible (e.g., 4), or a negative number to keep the last ones (e.g., -4).
 	Mask *UpdateSubmitterFieldPreferencesParamsMask `json:"mask,omitempty" url:"mask,omitempty"`
 	// An array of signature reasons to choose from.
 	Reasons []string `json:"reasons,omitempty" url:"reasons,omitempty"`
@@ -15266,7 +15275,7 @@ func (u *UpdateSubmitterFieldPreferencesParams) String() string {
 	return fmt.Sprintf("%#v", u)
 }
 
-// Set `true` to make sensitive data masked on the document.
+// Set `true` to make sensitive data masked on the document. Pass a number to keep the first characters visible (e.g., 4), or a negative number to keep the last ones (e.g., -4).
 type UpdateSubmitterFieldPreferencesParamsMask struct {
 	Integer int
 	Boolean bool
@@ -15325,286 +15334,6 @@ func (u *UpdateSubmitterFieldPreferencesParamsMask) Accept(visitor UpdateSubmitt
 	}
 	if u.typ == "Boolean" || u.Boolean != false {
 		return visitor.VisitBoolean(u.Boolean)
-	}
-	return fmt.Errorf("type %T does not include a non-empty union type", u)
-}
-
-// Field validation rules.
-var (
-	updateSubmitterFieldValidationParamsFieldPattern = big.NewInt(1 << 0)
-	updateSubmitterFieldValidationParamsFieldMessage = big.NewInt(1 << 1)
-	updateSubmitterFieldValidationParamsFieldMin     = big.NewInt(1 << 2)
-	updateSubmitterFieldValidationParamsFieldMax     = big.NewInt(1 << 3)
-	updateSubmitterFieldValidationParamsFieldStep    = big.NewInt(1 << 4)
-)
-
-type UpdateSubmitterFieldValidationParams struct {
-	// HTML field validation pattern string based on https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/pattern specification.
-	Pattern string `json:"pattern,omitempty" url:"pattern,omitempty"`
-	// A custom error message to display on validation failure.
-	Message string `json:"message,omitempty" url:"message,omitempty"`
-	// Minimum allowed number value or date depending on field type.
-	Min *UpdateSubmitterFieldValidationParamsMin `json:"min,omitempty" url:"min,omitempty"`
-	// Maximum allowed number value or date depending on field type.
-	Max *UpdateSubmitterFieldValidationParamsMax `json:"max,omitempty" url:"max,omitempty"`
-	// Increment step for number field. Pass 1 to accept only integers, or 0.01 to accept decimal currency.
-	Step *float64 `json:"step,omitempty" url:"step,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (u *UpdateSubmitterFieldValidationParams) GetPattern() string {
-	if u == nil {
-		return ""
-	}
-	return u.Pattern
-}
-
-func (u *UpdateSubmitterFieldValidationParams) GetMessage() string {
-	if u == nil {
-		return ""
-	}
-	return u.Message
-}
-
-func (u *UpdateSubmitterFieldValidationParams) GetMin() *UpdateSubmitterFieldValidationParamsMin {
-	if u == nil {
-		return nil
-	}
-	return u.Min
-}
-
-func (u *UpdateSubmitterFieldValidationParams) GetMax() *UpdateSubmitterFieldValidationParamsMax {
-	if u == nil {
-		return nil
-	}
-	return u.Max
-}
-
-func (u *UpdateSubmitterFieldValidationParams) GetStep() *float64 {
-	if u == nil {
-		return nil
-	}
-	return u.Step
-}
-
-func (u *UpdateSubmitterFieldValidationParams) GetExtraProperties() map[string]interface{} {
-	if u == nil {
-		return nil
-	}
-	return u.extraProperties
-}
-
-func (u *UpdateSubmitterFieldValidationParams) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
-	}
-	u.explicitFields.Or(u.explicitFields, field)
-}
-
-// SetPattern sets the Pattern field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateSubmitterFieldValidationParams) SetPattern(pattern string) {
-	u.Pattern = pattern
-	u.require(updateSubmitterFieldValidationParamsFieldPattern)
-}
-
-// SetMessage sets the Message field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateSubmitterFieldValidationParams) SetMessage(message string) {
-	u.Message = message
-	u.require(updateSubmitterFieldValidationParamsFieldMessage)
-}
-
-// SetMin sets the Min field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateSubmitterFieldValidationParams) SetMin(min *UpdateSubmitterFieldValidationParamsMin) {
-	u.Min = min
-	u.require(updateSubmitterFieldValidationParamsFieldMin)
-}
-
-// SetMax sets the Max field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateSubmitterFieldValidationParams) SetMax(max *UpdateSubmitterFieldValidationParamsMax) {
-	u.Max = max
-	u.require(updateSubmitterFieldValidationParamsFieldMax)
-}
-
-// SetStep sets the Step field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateSubmitterFieldValidationParams) SetStep(step *float64) {
-	u.Step = step
-	u.require(updateSubmitterFieldValidationParamsFieldStep)
-}
-
-func (u *UpdateSubmitterFieldValidationParams) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdateSubmitterFieldValidationParams
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*u = UpdateSubmitterFieldValidationParams(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *u)
-	if err != nil {
-		return err
-	}
-	u.extraProperties = extraProperties
-	u.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (u *UpdateSubmitterFieldValidationParams) MarshalJSON() ([]byte, error) {
-	type embed UpdateSubmitterFieldValidationParams
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*u),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (u *UpdateSubmitterFieldValidationParams) String() string {
-	if u == nil {
-		return "<nil>"
-	}
-	if len(u.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(u); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", u)
-}
-
-// Maximum allowed number value or date depending on field type.
-type UpdateSubmitterFieldValidationParamsMax struct {
-	Double float64
-	String string
-
-	typ string
-}
-
-func (u *UpdateSubmitterFieldValidationParamsMax) GetDouble() float64 {
-	if u == nil {
-		return 0
-	}
-	return u.Double
-}
-
-func (u *UpdateSubmitterFieldValidationParamsMax) GetString() string {
-	if u == nil {
-		return ""
-	}
-	return u.String
-}
-
-func (u *UpdateSubmitterFieldValidationParamsMax) UnmarshalJSON(data []byte) error {
-	var valueDouble float64
-	if err := json.Unmarshal(data, &valueDouble); err == nil {
-		u.typ = "Double"
-		u.Double = valueDouble
-		return nil
-	}
-	var valueString string
-	if err := json.Unmarshal(data, &valueString); err == nil {
-		u.typ = "String"
-		u.String = valueString
-		return nil
-	}
-	return fmt.Errorf("%s cannot be deserialized as a %T", data, u)
-}
-
-func (u UpdateSubmitterFieldValidationParamsMax) MarshalJSON() ([]byte, error) {
-	if u.typ == "Double" || u.Double != 0 {
-		return json.Marshal(u.Double)
-	}
-	if u.typ == "String" || u.String != "" {
-		return json.Marshal(u.String)
-	}
-	return nil, fmt.Errorf("type %T does not include a non-empty union type", u)
-}
-
-type UpdateSubmitterFieldValidationParamsMaxVisitor interface {
-	VisitDouble(float64) error
-	VisitString(string) error
-}
-
-func (u *UpdateSubmitterFieldValidationParamsMax) Accept(visitor UpdateSubmitterFieldValidationParamsMaxVisitor) error {
-	if u.typ == "Double" || u.Double != 0 {
-		return visitor.VisitDouble(u.Double)
-	}
-	if u.typ == "String" || u.String != "" {
-		return visitor.VisitString(u.String)
-	}
-	return fmt.Errorf("type %T does not include a non-empty union type", u)
-}
-
-// Minimum allowed number value or date depending on field type.
-type UpdateSubmitterFieldValidationParamsMin struct {
-	Double float64
-	String string
-
-	typ string
-}
-
-func (u *UpdateSubmitterFieldValidationParamsMin) GetDouble() float64 {
-	if u == nil {
-		return 0
-	}
-	return u.Double
-}
-
-func (u *UpdateSubmitterFieldValidationParamsMin) GetString() string {
-	if u == nil {
-		return ""
-	}
-	return u.String
-}
-
-func (u *UpdateSubmitterFieldValidationParamsMin) UnmarshalJSON(data []byte) error {
-	var valueDouble float64
-	if err := json.Unmarshal(data, &valueDouble); err == nil {
-		u.typ = "Double"
-		u.Double = valueDouble
-		return nil
-	}
-	var valueString string
-	if err := json.Unmarshal(data, &valueString); err == nil {
-		u.typ = "String"
-		u.String = valueString
-		return nil
-	}
-	return fmt.Errorf("%s cannot be deserialized as a %T", data, u)
-}
-
-func (u UpdateSubmitterFieldValidationParamsMin) MarshalJSON() ([]byte, error) {
-	if u.typ == "Double" || u.Double != 0 {
-		return json.Marshal(u.Double)
-	}
-	if u.typ == "String" || u.String != "" {
-		return json.Marshal(u.String)
-	}
-	return nil, fmt.Errorf("type %T does not include a non-empty union type", u)
-}
-
-type UpdateSubmitterFieldValidationParamsMinVisitor interface {
-	VisitDouble(float64) error
-	VisitString(string) error
-}
-
-func (u *UpdateSubmitterFieldValidationParamsMin) Accept(visitor UpdateSubmitterFieldValidationParamsMinVisitor) error {
-	if u.typ == "Double" || u.Double != 0 {
-		return visitor.VisitDouble(u.Double)
-	}
-	if u.typ == "String" || u.String != "" {
-		return visitor.VisitString(u.String)
 	}
 	return fmt.Errorf("type %T does not include a non-empty union type", u)
 }
@@ -15722,7 +15451,7 @@ var (
 )
 
 type UpdateTemplateDocumentsDocumentParams struct {
-	// Document name. Random uuid will be assigned when not specified.
+	// Document name. File name from the URL or template name is used when not specified.
 	Name string `json:"name,omitempty" url:"name,omitempty"`
 	// Base64-encoded content of the PDF or DOCX file or downloadable file URL. Leave it empty if you create a new document using HTML param.
 	File string `json:"file,omitempty" url:"file,omitempty"`
